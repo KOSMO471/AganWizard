@@ -9,63 +9,91 @@
   <style>
     :root {
       --bg: #181920;
-      --surface: #242636;
-      --surface-alt: #2C2E3E;
-      --input: #3E4158;
-      --text: #FFFFFF;
-      --muted: #A9AFD0;
-      --accent: #A66BFF;
-      --accent2: #7D5FFF;
-      --line: #484B66;
-      --warn-bg: rgba(166, 107, 255, 0.12);
-      --warn-line: rgba(166, 107, 255, 0.35);
-      --danger: #FF6B6B;
-      --success: #4ADE80;
+      --surface: #222432;
+      --surface-alt: #2a2c3d;
+      --input: #383b50;
+      --text: #f5f6fa;
+      --muted: #b4bad6;
+      --accent: #a66bff;
+      --line: #3e4159;
+      --warn-bg: #292438;
+      --warn-line: #5b4882;
+      --danger: #ff7b7b;
+      --success: #5ce196;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --measure: 1120px;
+      --space-section: 56px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      font-size: 100%;
+    }
 
     body {
       margin: 0;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(166, 107, 255, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(125, 95, 255, 0.10), transparent 45%),
-        var(--bg);
+      overflow-x: clip;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 1rem;
       line-height: 1.6;
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color 0.15s; }
-    a:hover { color: #c49bff; text-decoration: underline; }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--input);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
+    a {
       color: var(--accent);
+      text-decoration: none;
+      transition: color 140ms ease-out, opacity 140ms ease-out;
     }
 
-    .container { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    a:hover {
+      color: #c8a2ff;
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background-color: var(--input);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+
+    .container {
+      width: min(var(--measure), calc(100% - 36px));
+      margin-inline: auto;
+    }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
+      background-color: rgba(24, 25, 32, 0.84);
+      backdrop-filter: blur(18px) saturate(150%);
       border-bottom: 1px solid var(--line);
-      background: rgba(24, 25, 32, 0.92);
-      backdrop-filter: blur(12px);
     }
 
     .nav {
-      min-height: 72px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
@@ -74,324 +102,594 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
       text-decoration: none;
     }
-    .brand:hover { text-decoration: none; }
 
-    .brand img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 7px;
+    }
 
-    .version-tag {
-      display: inline-flex;
-      align-items: center;
+    .version-pill {
       padding: 2px 8px;
-      border-radius: 5px;
-      background: rgba(166, 107, 255, 0.2);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-left: 4px;
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       font-size: 0.92rem;
     }
 
-    .nav-links a:not(.btn) { color: var(--muted); font-weight: 500; }
-    .nav-links a:not(.btn):hover { color: var(--text); text-decoration: none; }
+    .nav-links a:not(.btn-nav) {
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    .btn-sm {
-      padding: 7px 16px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--bg) !important;
-      font-weight: 700;
+    .nav-links a:not(.btn-nav):hover {
+      color: var(--text);
       text-decoration: none;
     }
-    .btn-sm:hover { background: #b785ff; text-decoration: none; }
 
-    main { padding: 48px 0 64px; display: grid; gap: 28px; }
-
-    .hero, .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    .btn-nav {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      transition: transform 120ms ease-out, background-color 140ms ease-out;
     }
 
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      color: var(--accent);
+    .btn-nav:hover {
+      background-color: #b785ff;
+      color: var(--bg);
+      text-decoration: none;
     }
-    .badge.neutral { color: var(--muted); }
+
+    .btn-nav:active,
+    .btn-primary:active,
+    .btn-secondary:active,
+    .action-chip:active {
+      transform: scale(0.98);
+    }
+
+    main {
+      padding-block: 36px 72px;
+      display: grid;
+      gap: var(--space-section);
+    }
+
+    .hero {
+      padding-block: 16px 8px;
+      display: grid;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 40px;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta-item {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 500;
+    }
 
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      margin: 0;
+      max-width: 24ch;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       font-weight: 700;
-    }
-    h1 span {
-      background: linear-gradient(135deg, var(--accent), #d4b3ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
-    h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
-    p { margin: 0; color: var(--muted); }
+    .hero-lead {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
 
-    .hero-sub { font-size: 1.05rem; max-width: 800px; margin-bottom: 20px; }
-
-    .download-primary { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .download-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 4px;
+    }
 
     .btn-primary {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 12px;
-      text-decoration: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: var(--bg);
       font-weight: 700;
-      font-size: 1.05rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-      box-shadow: 0 8px 24px rgba(166, 107, 255, 0.3);
+      font-size: 1.02rem;
+      transition: transform 120ms ease-out, background-color 140ms ease-out;
     }
-    .btn-primary:hover { text-decoration: none; opacity: 0.95; transform: translateY(-1px); }
-    .btn-primary small { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.85; margin-top: 2px; }
 
-    .download-secondary-row { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+    .btn-primary:hover {
+      background-color: #b785ff;
+      color: var(--bg);
+      text-decoration: none;
+    }
 
-    .btn-secondary-download {
-      flex: 1 1 240px;
+    .btn-primary small {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bg);
+      opacity: 0.9;
+    }
+
+    .secondary-downloads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 120ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    .btn-secondary small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .verification-panel {
+      margin-top: 8px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .verification-panel p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-chip {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: var(--surface-alt);
-      color: var(--text);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
       border: 1px solid var(--line);
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-secondary-download:hover { text-decoration: none; border-color: var(--accent); background: #34374b; }
-    .btn-secondary-download small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
-
-    .smartscreen-box {
-      margin-top: 22px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      font-size: 0.9rem;
       color: var(--text);
-      line-height: 1.55;
-    }
-    .smartscreen-box strong { color: var(--accent); }
-    .smartscreen-box .small-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.85rem; }
-    .smartscreen-box .small-links a {
-      color: var(--text);
-      background: var(--input);
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
+      font-size: 0.85rem;
       font-weight: 500;
+      transition: transform 120ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
     }
-    .smartscreen-box .small-links a:hover { border-color: var(--accent); text-decoration: none; }
 
-    .screenshots-grid {
+    .action-chip:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    .section-block {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
+      gap: 20px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .screenshot-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: border-color 0.2s;
+    .section-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
-    .screenshot-card:hover { border-color: var(--accent); }
-    .screenshot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
 
-    .screenshot-caption { padding: 14px 16px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-    .screenshot-caption strong { color: var(--text); }
+    .section-header {
+      display: grid;
+      gap: 6px;
+    }
 
-    .screenshot-title {
-      display: block;
-      font-size: 0.75rem;
+    h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 6px;
+      color: var(--text);
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
-    .screenshots-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
-    .screenshot-mini {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-    .screenshot-mini:hover { border-color: var(--accent); }
-    .screenshot-mini img { width: 100%; height: auto; display: block; }
-
-    .screenshot-mini-caption {
-      padding: 8px 10px;
-      font-size: 0.78rem;
+    .section-desc {
+      margin: 0;
       color: var(--muted);
-      line-height: 1.4;
+      font-size: 0.98rem;
     }
-    .screenshot-mini-caption strong { color: var(--text); }
+
+    .benchmark-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .benchmark-figure {
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 180ms ease-out, border-color 140ms ease-out;
+    }
+
+    .benchmark-figure:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .benchmark-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .benchmark-figure figcaption {
+      padding: 14px 16px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .figure-heading {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tables-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .table-wrap {
+      display: grid;
+      gap: 10px;
+    }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.94rem;
-      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       overflow: hidden;
-    }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-    th { color: var(--accent); background: var(--surface-alt); font-weight: 600; }
-    td { color: var(--muted); }
-    td strong { color: var(--text); }
-    td.win { color: var(--accent); font-weight: 700; }
-
-    .test-env {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .test-env strong { color: var(--text); }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .feature-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature-box:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-    .feature-icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
-    .feature-box h3 { font-size: 1rem; margin-bottom: 6px; color: var(--accent); }
-    .feature-box p { font-size: 0.9rem; line-height: 1.5; }
-
-    .transparency-list {
-      margin: 14px 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-      display: grid;
-      gap: 12px;
       font-size: 0.94rem;
-      line-height: 1.55;
     }
-    .transparency-list li strong { color: var(--text); }
 
-    .release-notes { display: grid; gap: 14px; margin-top: 18px; }
-
-    .release-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
     }
-    .release-item h3 { font-size: 0.98rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 
-    .release-item .rel-tag {
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 5px;
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    .highlight-score {
+      color: var(--accent);
       font-weight: 700;
-      text-transform: uppercase;
+      font-family: var(--font-mono);
     }
-    .rel-tag.done { background: rgba(74, 222, 128, 0.15); color: var(--success); }
-    .rel-tag.partial { background: rgba(166, 107, 255, 0.2); color: var(--accent); }
-    .rel-tag.skip { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
 
-    .release-item ul {
+    .mini-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini-figure {
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: transform 180ms ease-out, border-color 140ms ease-out;
+    }
+
+    .mini-figure:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .mini-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-figure figcaption {
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .mini-figure figcaption strong {
+      color: var(--text);
+    }
+
+    .env-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .env-box strong {
+      color: var(--text);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-item {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+
+    .feature-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .info-list {
       margin: 0;
       padding-left: 20px;
+      display: grid;
+      gap: 12px;
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.55;
+      font-size: 0.95rem;
     }
-    .release-item ul li { margin-bottom: 4px; }
+
+    .info-list strong {
+      color: var(--text);
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .release-group {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .release-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .status-done {
+      color: var(--success);
+      background-color: var(--surface-alt);
+    }
+
+    .status-partial {
+      color: var(--accent);
+      background-color: var(--surface-alt);
+    }
+
+    .status-skip {
+      color: var(--danger);
+      background-color: var(--surface-alt);
+    }
+
+    .release-group ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 5px;
+    }
+
+    .release-group li strong {
+      color: var(--text);
+    }
+
+    .policy-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 28px 0;
+      padding-block: 28px;
+      background-color: var(--surface);
       color: var(--muted);
       font-size: 0.9rem;
-      background: #14151c;
     }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
-    @media (max-width: 640px) {
-      .hero, .card { padding: 22px; }
-      .btn-primary { width: 100%; text-align: center; }
-      .btn-secondary-download { flex: 1 1 100%; }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .mini-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tables-pair,
+      .release-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .benchmark-grid,
+      .secondary-downloads,
+      .feature-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mini-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      a,
+      .btn-nav,
+      .btn-primary,
+      .btn-secondary,
+      .action-chip,
+      .benchmark-figure,
+      .mini-figure {
+        transition: opacity 160ms ease;
+        transform: none;
+      }
+      .benchmark-figure:hover,
+      .mini-figure:hover,
+      .btn-nav:active,
+      .btn-primary:active,
+      .btn-secondary:active,
+      .action-chip:active {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -402,14 +700,14 @@
     <a class="brand" href="#">
       <img src="app.png" alt="AğanBrowser Logo">
       <span>AğanBrowser</span>
-      <span class="version-tag">v1.4.0</span>
+      <span class="version-pill">v1.4.0</span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
       <a href="#performans">Performans Testleri</a>
       <a href="#ozellikler">Özellikler</a>
       <a href="#seffaflik">Şeffaflık ve Sınırlar</a>
       <a href="https://github.com/KOSMO471/Agan-Browser" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn-sm" href="#indir">İndir</a>
+      <a class="btn-nav" href="#indir">İndir</a>
     </nav>
   </div>
 </header>
@@ -417,195 +715,202 @@
 <main class="container">
 
   <section class="hero" id="indir">
-    <div class="badge-row">
-      <span class="badge">Açık Kaynak (MIT)</span>
-      <span class="badge neutral">Windows 10 / 11</span>
-      <span class="badge">.NET 8 &amp; WebView2</span>
+    <div class="meta-line">
+      <span class="meta-item">Açık Kaynak (MIT)</span>
+      <span class="meta-item">Windows 10 / 11</span>
+      <span class="meta-item">.NET 8 &amp; WebView2</span>
     </div>
-    <h1>WebGL ve Tarayıcı Oyunlarında Neredeyse <span>2 Kat Daha Yüksek FPS</span>, %100 Yerel Yapay Zeka.</h1>
-    <p class="hero-sub">
+    <h1>WebGL ve Tarayıcı Oyunlarında Neredeyse 2 Kat Daha Yüksek FPS, %100 Yerel Yapay Zeka.</h1>
+    <p class="hero-lead">
       Aynı donanımda yapılan canlı stres testlerinde Chrome ve Firefox'tan daha akıcı performans sunan;
       Ollama entegrasyonu ile yapay zeka sorgularını buluta göndermeyen bağımsız Windows tarayıcısı.
     </p>
 
-    <div class="download-primary">
+    <div class="download-stack">
       <a class="btn-primary"
          href="AganBrowser_Setup.exe"
          data-github-fallback="https://github.com/KOSMO471/Agan-Browser/releases/download/v1.4.0/AganBrowser_Setup.exe"
          download="AganBrowser_Setup.exe">
-        <span>
-          ⬇ Windows İçin İndir
-          <small>v1.4.0 — Çevrimdışı Kurulum (İnternet gerektirmez)</small>
-        </span>
+        <span>Windows İçin İndir</span>
+        <small>v1.4.0 — Çevrimdışı Kurulum (İnternet gerektirmez)</small>
       </a>
 
-      <div class="download-secondary-row">
-        <a class="btn-secondary-download"
+      <div class="secondary-downloads">
+        <a class="btn-secondary"
            href="AganBrowser.zip"
            data-github-fallback="https://github.com/KOSMO471/Agan-Browser/releases/download/v1.4.0/AganBrowser.zip"
            download="AganBrowser.zip">
-          <span>
-            📦 Kurulumsuz (Portable) ZIP İndir
-            <small>Taşınabilir sürüm — kurulum gerektirmez</small>
-          </span>
+          <span>Kurulumsuz (Portable) ZIP İndir</span>
+          <small>Taşınabilir sürüm — kurulum gerektirmez</small>
         </a>
-        <a class="btn-secondary-download"
+        <a class="btn-secondary"
            href="AganBrowser_Web_Installer.exe"
            data-github-fallback="https://github.com/KOSMO471/Agan-Browser/releases/download/v1.4.0/AganBrowser_Web_Installer.exe"
            download="AganBrowser_Web_Installer.exe">
-          <span>
-            🌐 Çevrimiçi Kurulum Sihirbazı
-            <small>Küçük boyut — internetten indirir</small>
-          </span>
+          <span>Çevrimiçi Kurulum Sihirbazı</span>
+          <small>Küçük boyut — internetten indirir</small>
         </a>
       </div>
     </div>
 
-    <div class="smartscreen-box">
-  <strong>ℹ️ Güven ve SmartScreen Bilgisi:</strong>
-  Bireysel açık kaynak bir proje olduğu için ücretli kod imzalama sertifikası bulunmamaktadır.
-  Windows SmartScreen uyarısı çıkarsa <strong>Ek Bilgi → Yine de Çalıştır</strong> adımlarını izleyebilirsiniz.
-  <br><br>
-  <strong>📦 Portable ZIP Doğrulaması:</strong> <code>AganBrowser.zip</code> VirusTotal'de <strong>0/65</strong> ile tamamen temiz çıkmıştır.
-  <div class="small-links">
-    <a href="https://github.com/KOSMO471/Agan-Browser" target="_blank" rel="noopener">Kaynak Kod (GitHub)</a>
-    <a href="https://www.virustotal.com/gui/file/8f11af231969dde1f930afbe48a6a431f63bfb0c13ed109c406636e2f758c903" target="_blank" rel="noopener">VirusTotal Raporu (ZIP — 0/65)</a>
-    <a href="#" onclick="navigator.clipboard.writeText('8f11af231969dde1f930afbe48a6a431f63bfb0c13ed109c406636e2f758c903'); this.textContent='✓ SHA-256 Kopyalandı'; return false;">ZIP SHA-256 Kopyala</a>
-  </div>
-  <div class="small-links" style="margin-top: 6px;">
-    <a href="https://www.virustotal.com/gui/file/26739a71d3bee1da03ba69e78d296eda3efecde1dcb4df7489fd032aa778469d" target="_blank" rel="noopener">Setup.exe Raporu (4/69 — Inno Setup sezgisel uyarısı)</a>
-    <a href="#" onclick="navigator.clipboard.writeText('26739A71D3BEE1DA03BA69E78D296EDA3EFECDE1DCB4DF7489FD032AA778469D'); this.textContent='✓ Setup SHA-256 Kopyalandı'; return false;">Setup SHA-256 Kopyala</a>
-  </div>
-</div>
+    <div class="verification-panel">
+      <p>
+        <strong>Güven ve SmartScreen Bilgisi:</strong>
+        Bireysel açık kaynak bir proje olduğu için ücretli kod imzalama sertifikası bulunmamaktadır.
+        Windows SmartScreen uyarısı çıkarsa <strong>Ek Bilgi → Yine de Çalıştır</strong> adımlarını izleyebilirsiniz.
+      </p>
+      <p>
+        <strong>Portable ZIP Doğrulaması:</strong> <code>AganBrowser.zip</code> VirusTotal'de <strong>0/65</strong> ile tamamen temiz çıkmıştır.
+      </p>
+      <div class="chip-row">
+        <a class="action-chip" href="https://github.com/KOSMO471/Agan-Browser" target="_blank" rel="noopener">Kaynak Kod (GitHub)</a>
+        <a class="action-chip" href="https://www.virustotal.com/gui/file/8f11af231969dde1f930afbe48a6a431f63bfb0c13ed109c406636e2f758c903" target="_blank" rel="noopener">VirusTotal Raporu (ZIP — 0/65)</a>
+        <a class="action-chip" href="#" onclick="navigator.clipboard.writeText('8f11af231969dde1f930afbe48a6a431f63bfb0c13ed109c406636e2f758c903'); this.textContent='✓ SHA-256 Kopyalandı'; return false;">ZIP SHA-256 Kopyala</a>
+      </div>
+      <div class="chip-row">
+        <a class="action-chip" href="https://www.virustotal.com/gui/file/26739a71d3bee1da03ba69e78d296eda3efecde1dcb4df7489fd032aa778469d" target="_blank" rel="noopener">Setup.exe Raporu (4/69 — Inno Setup sezgisel uyarısı)</a>
+        <a class="action-chip" href="#" onclick="navigator.clipboard.writeText('26739A71D3BEE1DA03BA69E78D296EDA3EFECDE1DCB4DF7489FD032AA778469D'); this.textContent='✓ Setup SHA-256 Kopyalandı'; return false;">Setup SHA-256 Kopyala</a>
+      </div>
+    </div>
   </section>
 
-  <section class="card" id="performans">
-    <h2>📊 Gerçek Donanım ve Stres Testi Sonuçları</h2>
-    <p>Aşağıdaki sonuçlar aynı donanım üzerinde, Görev Yöneticisi eşliğinde canlı testlerle alınmıştır.</p>
+  <section class="section-block" id="performans">
+    <div class="section-header">
+      <h2>Gerçek Donanım ve Stres Testi Sonuçları</h2>
+      <p class="section-desc">Aşağıdaki sonuçlar aynı donanım üzerinde, Görev Yöneticisi eşliğinde canlı testlerle alınmıştır.</p>
+    </div>
 
-    <div class="screenshots-grid">
-      <div class="screenshot-card">
+    <div class="benchmark-grid">
+      <figure class="benchmark-figure">
         <img src="screenshots/01-webgl-aquarium.png" alt="WebGL Aquarium 30.000 balık stres testi">
-        <div class="screenshot-caption">
-          <span class="screenshot-title">WebGL Aquarium — 30.000 Balık Stres Testi</span>
-          <strong>AğanBrowser 27 FPS</strong> (649,9 MB RAM) · Chrome 16 FPS (423,9 MB RAM) · Firefox 14 FPS (896,3 MB RAM)
-        </div>
-      </div>
+        <figcaption>
+          <span class="figure-heading">WebGL Aquarium — 30.000 Balık Stres Testi</span>
+          <span><strong>AğanBrowser 27 FPS</strong> (649,9 MB RAM) — Chrome 16 FPS (423,9 MB RAM) — Firefox 14 FPS (896,3 MB RAM)</span>
+        </figcaption>
+      </figure>
 
-      <div class="screenshot-card">
+      <figure class="benchmark-figure">
         <img src="screenshots/02-shadertoy.png" alt="Shadertoy 3D Render — Day 584">
-        <div class="screenshot-caption">
-          <span class="screenshot-title">Shadertoy 3D Render — Day 584</span>
-          <strong>AğanBrowser 60 FPS</strong> (602,4 MB RAM) · Chrome 60 FPS (384,1 MB RAM) · Firefox 21 FPS (685,4 MB RAM)
-        </div>
+        <figcaption>
+          <span class="figure-heading">Shadertoy 3D Render — Day 584</span>
+          <span><strong>AğanBrowser 60 FPS</strong> (602,4 MB RAM) — Chrome 60 FPS (384,1 MB RAM) — Firefox 21 FPS (685,4 MB RAM)</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="tables-pair">
+      <div class="table-wrap">
+        <h3>Özet Kıyaslama</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>AğanBrowser</th>
+              <th>Firefox</th>
+              <th>Chrome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cryzen Tarayıcı Oyunu (FPS)</strong></td>
+              <td class="highlight-score">60 FPS</td>
+              <td>40–55 FPS</td>
+              <td>55–60 FPS</td>
+            </tr>
+            <tr>
+              <td><strong>RAM Tüketimi (WebGL Yükü Altında)</strong></td>
+              <td>~650 MB</td>
+              <td>~896 MB</td>
+              <td class="highlight-score">~424 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <h3>Endüstri Standartları (AğanBrowser)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Skor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Speedometer 3.0</strong></td><td class="highlight-score">27.2</td></tr>
+            <tr><td><strong>JetStream 3</strong></td><td class="highlight-score">246.29</td></tr>
+            <tr><td><strong>HTML5Test</strong></td><td class="highlight-score">574 / 588</td></tr>
+            <tr><td><strong>Acid3</strong></td><td class="highlight-score">96 / 100</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <h3 style="margin-top: 28px;">Özet Kıyaslama</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Test</th>
-          <th>AğanBrowser</th>
-          <th>Firefox</th>
-          <th>Chrome</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Cryzen Tarayıcı Oyunu (FPS)</strong></td>
-          <td class="win">60 FPS</td>
-          <td>40–55 FPS</td>
-          <td>55–60 FPS</td>
-        </tr>
-        <tr>
-          <td><strong>RAM Tüketimi (WebGL Yükü Altında)</strong></td>
-          <td>~650 MB</td>
-          <td>~896 MB</td>
-          <td class="win">~424 MB</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3 style="margin-top: 24px;">Endüstri Standartları (AğanBrowser)</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Test</th>
-          <th>Skor</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Speedometer 3.0</strong></td><td class="win">27.2</td></tr>
-        <tr><td><strong>JetStream 3</strong></td><td class="win">246.29</td></tr>
-        <tr><td><strong>HTML5Test</strong></td><td class="win">574 / 588</td></tr>
-        <tr><td><strong>Acid3</strong></td><td class="win">96 / 100</td></tr>
-      </tbody>
-    </table>
-
-    <h3 style="margin-top: 28px;">Ekran Görüntüleri</h3>
-    <div class="screenshots-mini-grid">
-      <div class="screenshot-mini">
-        <img src="screenshots/03-jetstream.png" alt="JetStream 3.0">
-        <div class="screenshot-mini-caption"><strong>JetStream 3.0</strong> — 246.29</div>
-      </div>
-      <div class="screenshot-mini">
-        <img src="screenshots/04-photopea.png" alt="Photopea">
-        <div class="screenshot-mini-caption"><strong>Photopea</strong> — AğanBrowser 573,5 MB</div>
-      </div>
-      <div class="screenshot-mini">
-        <img src="screenshots/05-speedometer.png" alt="Speedometer 3.0">
-        <div class="screenshot-mini-caption"><strong>Speedometer 3.0</strong> — 27.2</div>
-      </div>
-      <div class="screenshot-mini">
-        <img src="screenshots/06-html5test.png" alt="HTML5Test">
-        <div class="screenshot-mini-caption"><strong>HTML5Test</strong> — 574/588</div>
-      </div>
-      <div class="screenshot-mini">
-        <img src="screenshots/07-acid3.png" alt="Acid3">
-        <div class="screenshot-mini-caption"><strong>Acid3</strong> — 96/100</div>
+    <div class="table-wrap">
+      <h3>Ekran Görüntüleri</h3>
+      <div class="mini-gallery">
+        <figure class="mini-figure">
+          <img src="screenshots/03-jetstream.png" alt="JetStream 3.0">
+          <figcaption><strong>JetStream 3.0</strong> — 246.29</figcaption>
+        </figure>
+        <figure class="mini-figure">
+          <img src="screenshots/04-photopea.png" alt="Photopea">
+          <figcaption><strong>Photopea</strong> — AğanBrowser 573,5 MB</figcaption>
+        </figure>
+        <figure class="mini-figure">
+          <img src="screenshots/05-speedometer.png" alt="Speedometer 3.0">
+          <figcaption><strong>Speedometer 3.0</strong> — 27.2</figcaption>
+        </figure>
+        <figure class="mini-figure">
+          <img src="screenshots/06-html5test.png" alt="HTML5Test">
+          <figcaption><strong>HTML5Test</strong> — 574/588</figcaption>
+        </figure>
+        <figure class="mini-figure">
+          <img src="screenshots/07-acid3.png" alt="Acid3">
+          <figcaption><strong>Acid3</strong> — 96/100</figcaption>
+        </figure>
       </div>
     </div>
 
-    <div class="test-env">
+    <div class="env-box">
       <strong>Test Cihazı:</strong> Acer Aspire A515-57 — 12th Gen Intel Core i5-12450H (2.00 GHz), 16 GB RAM (3200 MT/s), Intel UHD Graphics (128 MB VRAM), Windows 11 Pro (Sürüm 26H2, İS Derlemesi 26300.10253).<br>
       <strong>Test Kapsamı:</strong> Servis katmanında (TorService, SearchEngineService, AdBlockerService) otomatik birim testleri uygulanmaktadır; arayüz (UI) ve oyun FPS testleri yukarıdaki donanım üzerinde manuel olarak gerçekleştirilmiştir. Farklı donanımlarda sonuçlar değişiklik gösterebilir.
     </div>
   </section>
 
-  <section class="card" id="ozellikler">
-    <h2>✨ Öne Çıkan Özellikler</h2>
-    <div class="features-grid">
-      <div class="feature-box">
-        <span class="feature-icon">🤖</span>
+  <section class="section-block" id="ozellikler">
+    <div class="section-header">
+      <h2>Öne Çıkan Özellikler</h2>
+    </div>
+    <ul class="feature-list">
+      <li class="feature-item">
         <h3>Yerel Yapay Zeka (Ollama)</h3>
         <p>Buluta tek bir bayt bile göndermeden aktif sayfayı analiz eder, özetler, çevirir ve sağ tık menüsünden metinleri düzenler.</p>
-      </div>
-      <div class="feature-box">
-  <span class="feature-icon">🛡️</span>
-  <h3>Dahili Reklam Engelleyici &amp; Tor Desteği</h3>
-  <p>
-    EasyList/EasyPrivacy filtreleri ile reklam ve izleyicileri engeller. Gizli modda,
-    <strong>kullanıcının kendi çalıştırdığı yerel Tor istemcisine</strong> (varsayılan 9050 / 9150 SOCKS5 portu)
-    bağlanma desteği sunar. Uygulama Tor hizmeti sağlamaz; Tor ağına bağlantı ve yasal sorumluluk tamamen kullanıcıya aittir.
-  </p>
-</div>
-      <div class="feature-box">
-        <span class="feature-icon">📑</span>
+      </li>
+      <li class="feature-item">
+        <h3>Dahili Reklam Engelleyici &amp; Tor Desteği</h3>
+        <p>
+          EasyList/EasyPrivacy filtreleri ile reklam ve izleyicileri engeller. Gizli modda,
+          <strong>kullanıcının kendi çalıştırdığı yerel Tor istemcisine</strong> (varsayılan 9050 / 9150 SOCKS5 portu)
+          bağlanma desteği sunar. Uygulama Tor hizmeti sağlamaz; Tor ağına bağlantı ve yasal sorumluluk tamamen kullanıcıya aittir.
+        </p>
+      </li>
+      <li class="feature-item">
         <h3>Üretkenlik Araçları</h3>
         <p>Sayfaları tam görünümüyle çevrimdışı PDF olarak arşivleyen Oku Sonra özelliği, DPAPI şifreli kasa ve 5 farklı tema seçeneği.</p>
-      </div>
-      <div class="feature-box">
-        <span class="feature-icon">⚡</span>
+      </li>
+      <li class="feature-item">
         <h3>Hafif .NET 8 Çekirdeği</h3>
         <p>Gereksiz arka plan servislerinden arındırılmış WPF ve WebView2 mimarisi.</p>
-      </div>
-    </div>
+      </li>
+    </ul>
   </section>
 
-  <section class="card" id="seffaflik">
-    <h2>⚠️ Bilmeniz Gereken Sınırlar</h2>
-    <ul class="transparency-list">
+  <section class="section-block" id="seffaflik">
+    <div class="section-header">
+      <h2>Bilmeniz Gereken Sınırlar</h2>
+    </div>
+    <ul class="info-list">
       <li>
         <strong>"Sıfır Veri" Kapsamı:</strong>
         Yapay zeka sorguları tamamen cihazınızda kalır; ancak ziyaret ettiğiniz web siteleri ve seçtiğiniz arama motoru
@@ -625,27 +930,32 @@
         Şu an yalnızca Windows 10 ve Windows 11 için sunulmaktadır.
       </li>
       <li>
-  <strong>Tor Ağı ve Yasal Sorumluluk:</strong>
-  Tor desteği yalnızca yerel SOCKS5 proxy'ye bağlanma aracıdır. Uygulama Tor hizmeti sunmaz;
-  kullanıcının kendi Tor istemcisini çalıştırması gerekir. Tor ağı üzerinden yapılan tüm işlemlerin
-  yasal ve ağ sorumluluğu tamamen kullanıcıya aittir.
-</li>
-<li>
-  <strong>Gizli Mod ve Ağ Görünürlüğü:</strong>
-  Gizli mod cihazınızda geçmiş, çerez ve form verilerini bırakmaz; ancak İnternet Servis Sağlayıcınız (ISS)
-  veya hedef sunucular ağ trafiğinizi görebilir. Tor kullanılmadığı sürece IP adresiniz ve meta veriler
-  ağ seviyesinde görünür kalır.
-</li>
+        <strong>Tor Ağı ve Yasal Sorumluluk:</strong>
+        Tor desteği yalnızca yerel SOCKS5 proxy'ye bağlanma aracıdır. Uygulama Tor hizmeti sunmaz;
+        kullanıcının kendi Tor istemcisini çalıştırması gerekir. Tor ağı üzerinden yapılan tüm işlemlerin
+        yasal ve ağ sorumluluğu tamamen kullanıcıya aittir.
+      </li>
+      <li>
+        <strong>Gizli Mod ve Ağ Görünürlüğü:</strong>
+        Gizli mod cihazınızda geçmiş, çerez ve form verilerini bırakmaz; ancak İnternet Servis Sağlayıcınız (ISS)
+        veya hedef sunucular ağ trafiğinizi görebilir. Tor kullanılmadığı sürece IP adresiniz ve meta veriler
+        ağ seviyesinde görünür kalır.
+      </li>
     </ul>
   </section>
 
-  <section class="card" id="surum-notlari">
-    <h2>📝 Sürüm Notları — v1.4.0 "Gizlilik ve Temizlik"</h2>
-    <p>Bu sürümde gizlilik katmanı güçlendirildi, arayüz sadeleştirildi ve kullanıcı deneyimi iyileştirildi.</p>
+  <section class="section-block" id="surum-notlari">
+    <div class="section-header">
+      <h2>Sürüm Notları — v1.4.0 "Gizlilik ve Temizlik"</h2>
+      <p class="section-desc">Bu sürümde gizlilik katmanı güçlendirildi, arayüz sadeleştirildi ve kullanıcı deneyimi iyileştirildi.</p>
+    </div>
 
-    <div class="release-notes">
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Tor Ağı Desteği</h3>
+    <div class="release-grid">
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Tor Ağı Desteği</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>Gizli modda manuel Tor açma/kapama</li>
           <li>Port seçimi (9050 bağımsız Tor, 9150 Tor Browser)</li>
@@ -654,8 +964,11 @@
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Arama Motoru Sistemi</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Arama Motoru Sistemi</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>DuckDuckGo (varsayılan), Google, Mojeek</li>
           <li>Sağ panelde Arama Motoru ComboBox</li>
@@ -663,8 +976,11 @@
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Arayüz Sadeleştirme</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Arayüz Sadeleştirme</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>Kişilik özelliği tamamen kaldırıldı</li>
           <li>Sağ panelden Sayfa Bilgisi, Sekmeler, Sayfayı İncele kaldırıldı</li>
@@ -673,39 +989,54 @@
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Onboarding Yenileme</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Onboarding Yenileme</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>7 adımlı yeni yapı: hoş geldin → yasal uyarılar → tema → arama motoru → kısayollar → diğer özellikler → başla</li>
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Dosya İlişkilendirme Genişletme</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Dosya İlişkilendirme Genişletme</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>Tüm yaygın dosya türleri için ilişkilendirme</li>
           <li>5 kategori ikonu: bel.ico, met.ico, gor.ico, ses.ico, vid.ico</li>
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag done">Yapıldı</span> Otomatik Testler (Servis Katmanı)</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Otomatik Testler (Servis Katmanı)</h3>
+          <span class="status-label status-done">Yapıldı</span>
+        </div>
         <ul>
           <li>TorService, SearchEngineService, AdBlockerService için 40 otomatik test</li>
           <li>UI testleri manueldir (WPF + WebView2 bağımlılığı nedeniyle)</li>
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag partial">Kısmen Yapıldı</span> Gizlilik Artırma</h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Gizlilik Artırma</h3>
+          <span class="status-label status-partial">Kısmen Yapıldı</span>
+        </div>
         <ul>
           <li>Tor ve gizlilik odaklı arama motorları eklendi</li>
           <li>User-Agent, WebRTC, DoH, Fingerprint koruması ertelendi</li>
         </ul>
       </div>
 
-      <div class="release-item">
-        <h3><span class="rel-tag skip">Yapılamadı / Ertelendi</span></h3>
+      <div class="release-group">
+        <div class="release-heading">
+          <h3>Yapılamadı / Ertelendi</h3>
+          <span class="status-label status-skip">Yapılamadı / Ertelendi</span>
+        </div>
         <ul>
           <li><strong>Web Mağazası:</strong> Güvenlik sebepleriyle iptal edildi</li>
           <li><strong>Yapay Zeka Hızlandırma:</strong> Mevcut model yükleme akışıyla çakıştığı için ertelendi</li>
@@ -716,21 +1047,24 @@
       </div>
     </div>
   </section>
-  <section class="card" id="politikalar">
-  <h2>⚖️ Kullanıcı ve Hizmet Politikaları</h2>
-  <p>
-    AğanBrowser'ı kullanmadan önce lütfen politikaları okuyun. Uygulamayı indirip kullanarak aşağıdaki şartları kabul etmiş sayılırsınız:
-  </p>
-  <ul class="transparency-list">
-    <li><strong>Gizlilik:</strong> AğanBrowser hiçbir kişisel verinizi, çerez geçmişinizi veya telemetri verinizi sunuculara göndermez. Tüm AI sorguları cihazınızdaki Ollama sunucusunda çalışır. Google aramaları ve ziyaret edilen siteler kendi politikalarına tabidir.</li>
-    <li><strong>Kullanım Şartları (MIT / As-Is):</strong> Yazılım MIT lisansı ile "olduğu gibi" sunulur. Hatalardan, veri kayıplarından veya kötüye kullanımdan geliştirici sorumlu tutulamaz. Yasa dışı faaliyetler için kullanılamaz.</li>
-    <li><strong>Açık Kaynak ve Katkı:</strong> Kaynak kodu MIT lisansı altında GitHub'da açıktır. Üçüncü taraf bileşenler (WebView2, Ollama, EasyList) kendi lisanslarına tabidir.</li>
-    <li><strong>İletişim ve Destek:</strong> Hata, öneri veya güvenlik açığı bildirimi için <a href="mailto:mehmet.fatih.yildirimm@gmail.com">mehmet.fatih.yildirimm@gmail.com</a> veya <a href="https://github.com/KOSMO471/Agan-Browser/issues" target="_blank" rel="noopener">GitHub Issues</a> üzerinden ulaşabilirsiniz.</li>
-  </ul>
-  <p style="margin-top: 12px; font-size: 0.85rem;">
-    Detaylı metin için depodaki <code>LICENSE.txt</code> ve README dosyasına bakabilirsiniz.
-  </p>
-</section>
+
+  <section class="section-block" id="politikalar">
+    <div class="section-header">
+      <h2>Kullanıcı ve Hizmet Politikaları</h2>
+      <p class="section-desc">
+        AğanBrowser'ı kullanmadan önce lütfen politikaları okuyun. Uygulamayı indirip kullanarak aşağıdaki şartları kabul etmiş sayılırsınız:
+      </p>
+    </div>
+    <ul class="info-list">
+      <li><strong>Gizlilik:</strong> AğanBrowser hiçbir kişisel verinizi, çerez geçmişinizi veya telemetri verinizi sunuculara göndermez. Tüm AI sorguları cihazınızdaki Ollama sunucusunda çalışır. Google aramaları ve ziyaret edilen siteler kendi politikalarına tabidir.</li>
+      <li><strong>Kullanım Şartları (MIT / As-Is):</strong> Yazılım MIT lisansı ile "olduğu gibi" sunulur. Hatalardan, veri kayıplarından veya kötüye kullanımdan geliştirici sorumlu tutulamaz. Yasa dışı faaliyetler için kullanılamaz.</li>
+      <li><strong>Açık Kaynak ve Katkı:</strong> Kaynak kodu MIT lisansı altında GitHub'da açıktır. Üçüncü taraf bileşenler (WebView2, Ollama, EasyList) kendi lisanslarına tabidir.</li>
+      <li><strong>İletişim ve Destek:</strong> Hata, öneri veya güvenlik açığı bildirimi için <a href="mailto:mehmet.fatih.yildirimm@gmail.com">mehmet.fatih.yildirimm@gmail.com</a> veya <a href="https://github.com/KOSMO471/Agan-Browser/issues" target="_blank" rel="noopener">GitHub Issues</a> üzerinden ulaşabilirsiniz.</li>
+    </ul>
+    <p class="policy-note">
+      Detaylı metin için depodaki <code>LICENSE.txt</code> ve README dosyasına bakabilirsiniz.
+    </p>
+  </section>
 
 </main>
 
@@ -748,6 +1082,10 @@
 
 <script>
   document.querySelectorAll('a[data-github-fallback]').forEach((link) => {
+    link.addEventListener('pointerdown', () => {
+      link.dataset.pressed = 'true';
+    });
+
     link.addEventListener('click', async (event) => {
       if (window.location.protocol === 'file:') return;
 
